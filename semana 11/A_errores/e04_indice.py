@@ -12,5 +12,5 @@ SALIDA ESPERADA
 notas = [80, 90, 70]
 total = 0
 for i in range(len(notas) + 1):
-    total += notas[i]
+    total += notas[2]
 print("Promedio:", total / len(notas))

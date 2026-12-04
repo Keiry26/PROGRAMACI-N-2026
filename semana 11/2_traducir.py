@@ -11,7 +11,7 @@ def contar_aprobados_nativo(filas: list, minimo: float) -> int:
     """Versión resuelta. 'filas' es una lista de diccionarios con 'promedio'."""
     cantidad = 0
     for fila in filas:
-        if fila["promedio"] >= minimo:
+        if fila >= minimo:
             cantidad += 1
     return cantidad
 
@@ -31,3 +31,18 @@ def promedio_examen_nativo(filas: list) -> float:
     """TODO: haga lo mismo con un ciclo for y un acumulador.
     'filas' es una lista de diccionarios con la clave 'examen'."""
     return 0.0
+
+# --- Ejercicio A: de Python nativo a Pandas ----------------------------
+lista= [50,60,70,80,95,100,45,90,42]
+print("El total de aprobados son:", contar_aprobados_nativo(lista, 70)) 
+
+# --- Ejercicio B: de Pandas a Python nativo ----------------------------
+filas = [{"examen": 50}, {"examen": 60}, {"examen": 70}, {"examen": 80}, {"examen": 95}, {"examen": 100}, {"examen": 45}, {"examen": 90}, {"examen": 42}]
+def promedio_examen_nativo(filas: list) -> float:
+    total = 0
+
+    for fila in filas:
+        total += fila["examen"]
+
+    return total / len(filas)
+print("El promedio del examen es:", promedio_examen_nativo(filas)) 
