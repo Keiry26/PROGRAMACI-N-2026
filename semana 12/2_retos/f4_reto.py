@@ -16,4 +16,26 @@ Compruebe: python verificar.py r4
 """
 
 # Escriba TODO su código debajo de esta línea
+import pandas as pd 
 
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA) #Aqui leemos el archivo CSV y lo guardamos en la variable datos
+
+filtro = datos["Año"].between(2000, 2009)#guardamos en filtro la condición de que el año sea mayor o igual a 2000 y menor o igual a 2009
+dos_mil = datos[filtro]#guardamos en dos_mil la tabla filtrada con la
+
+filtro = (datos["Nacimientos"] < 60000) & (datos["Defunciones"] > 25000)#guardamos en filtro la condición de que los nacimientos sean menores a 60000 y las defunciones sean mayores a 25000
+criticos = datos[filtro]#guardamos en criticos la tabla filtrada con la
+
+filtro = (datos["Año"] < 1955) | (datos["Año"] > 2020)#guardamos en filtro la condición de que el año sea menor a 1955 o mayor a 2020
+orillas = datos[filtro]#guardamos en orillas la tabla filtrada con la
+
+filtro = (datos["Año"] >= 2000) & (datos["Nacimientos"].between(70000, 75000))#guardamos en filtro la condición de que el año sea mayor o igual a 2000 y los nacimientos estén entre 70000
+intermedios = datos[filtro]#guardamos en intermedios la tabla filtrada
+
+print(len(criticos),"filas en criticos")
+print(len(orillas),"filas en orillas")
+print(len(dos_mil),"filas en dos_mil")
+print(len(intermedios),"filas en intermedios")

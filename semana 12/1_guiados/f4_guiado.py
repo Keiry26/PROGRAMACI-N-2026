@@ -17,3 +17,22 @@ Compruebe: python verificar.py g4
 
 # Escriba TODO su código debajo de esta línea
 
+import pandas as pd 
+
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA) #Aqui leemos el archivo CSV y lo guardamos en la variable datos
+
+filtro = (datos["Año"] >= 1990) & (datos["Año"] <= 1999)#guardamos en filtro la condición de que el año sea mayor o igual a 1990 y menor o igual a 1999
+noventas = datos[filtro]#guardamos en noventas la tabla filtrada con la
+
+filtro = (datos["Nacimientos"] > 80000) | (datos["Defunciones"] > 25000)#guardamos en filtro la condición de que los nacimientos sean mayores a 80000 o las defunciones sean mayores a 25000
+extremos = datos[filtro]#guardamos en extremos la tabla filtrada con la
+
+filtro = datos["Año"].between(1970, 1979)#guardamos en filtro la condición de que el año esté entre 1970 y 1979
+setentas = datos[filtro]#guardamos en setentas la tabla filtrada con la
+
+print("tabla de los años 90:\n",noventas)
+print("tabla de los extremos:\n",extremos)
+print("tabla de los años 70:\n",setentas) 
