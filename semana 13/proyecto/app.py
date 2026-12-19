@@ -35,11 +35,10 @@ Compruebe: python verificar.py app
 
 # Escriba TODO su código debajo de esta línea
 
+import matplotlib.pyplot as plt
 from datos import preparar_datos
-
-from analisis import (resumen, filtrar_periodo, anios_saldo_menor, anio_mayor, mi_pregunta)
-
-
+from analisis import (resumen, filtrar_periodo, saldo_min, min_max_nacim_defun, mayor_diferencia)
+from graficos import graficar_tendencias
 def main():
    df = preparar_datos()
    if df is None:
@@ -49,7 +48,7 @@ def main():
       while True:
          print("\n---- SISTEMA DE ANÁLISIS DE NACIMIENTOS Y DEFUNCIONES ----")
          print("1 - Resumen general")
-         print("2 - Ver un periodo")
+         print("2 - Ver un período")
          print("3 - Años con saldo menor que un límite")
          print("4 - Año récord de nacimientos y de defunciones")
          print("5 - Mi pregunta")
@@ -59,38 +58,45 @@ def main():
          opcion = input("Ingrese una opción: ")
          
          if opcion == "1":
-            data = resumen(df,)
+            data = resumen(df)
             for indicador, valor in data.items():
-               print(f"Indicador {indicador}: {valor:,.0f}")   
+               print(f"Indicador: {indicador} : {valor:,.0f}")
          elif opcion == "2":
             try:
                inicio = int(input("Ingrese el año inicial: "))
                fin = int(input("Ingrese el año final: "))
             except ValueError:
-               print("Por favor, ingrese un número válido para los años.")
+               print("Por favor, ingrese un número válido para los años")
                continue
             print(filtrar_periodo(df, inicio, fin))
          elif opcion == "3":
             try:
-               limite = int(input("Ingrese el límite de saldo: "))
+               limite = int(input("Ingrese un límite de saldo: "))
             except ValueError:
-               print("Por favor, ingrese un número válido para el límite.")
-               continue
-            print(anios_saldo_menor(df, limite))
+               print("Por favor, ingrese un valor válido")
+            print(saldo_min(df, limite))
          elif opcion == "4":
-            print("Año récord de nacimientos:", anio_mayor(df, "Nacimientos"))
-            print("Año récord de defunciones:", anio_mayor(df, "Defunciones"))
+            record_min = min_max_nacim_defun(df)[0]
+            record_max = min_max_nacim_defun(df)[1]
+            print("Los años con menos nacimientos o defunciones fueron\n", record_min)
+            print("Los años con mas nacimientos o defunciones fueron\n", record_max)
          elif opcion == "5":
-            print("Pregunta: ¿En cuántos años hubo más nacimientos que defunciones?")
-            print("Respuesta:", mi_pregunta(df))
+            resultado = mayor_diferencia(df)
+            print("El año con la mayor diferencia entre nacimientos y defunciones fue:")
+            print(resultado)
          elif opcion == "6":
-            pass
+            graficar_tendencias(df)
+            plt.show()
+
          elif opcion == "7":
             pass
+
          elif opcion == "0":
             input("Saliendo del programa... Presione Enter para continuar")
             break
+
          else:
             print("Opción no válida. Por favor, elija una opción del 0 al 7.")
+
 if __name__ == "__main__":
-   main()
+    main()

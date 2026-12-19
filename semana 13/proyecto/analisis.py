@@ -46,42 +46,30 @@ Compruebe: python verificar.py analisis
 
 def resumen(df):
      resumen = {
-          "Años" : len(df),
-          "Total Nacimientos": int(df["Nacimientos"].sum()),
-          "Total Defunciones": int(df["Defunciones"].sum()),
-          "Promedio Nacimientos": int(df["Nacimientos"].mean())  
-          
+          "anios": len(df),
+          "total_nacimientos": int(df["Nacimientos"].sum()),
+          "total_defunciones": int(df["Defunciones"].sum()),
+          "promedio_nacimientos": int(df["Nacimientos"].sum())/len(df)
      }
      return resumen
 
 def filtrar_periodo(df, inicio, fin):
-     """
-          Esta función filtra los datos de un DataFrame según un rango de años especificado por el usuario.
-          Parámetros:
-               df (DataFrame): El DataFrame que contiene los datos a filtrar.
-               inicio (int): El año de inicio del rango.
-               fin (int): El año de fin del rango.
-          Retorna:
-               DataFrame: Un nuevo DataFrame que contiene solo las filas cuyo año está entre inicio y fin, ambos incluidos.
-     """
      filtro = (df["Año"] >= inicio) & (df["Año"] <= fin)
      return df.loc[filtro]
 
-def anios_saldo_menor(df, limite):
-    return df.loc[df["Saldo"] < limite, ["Año", "Saldo"]]
+def saldo_min(df, limite):
+     filtro = df["Saldo"] < limite
+     return df.loc[filtro]
 
+def min_max_nacim_defun(df):
+    filtro1 = (df["Nacimientos"] == df["Nacimientos"].min()) | (df["Defunciones"] == df["Defunciones"].min())
+    filtro2 = (df["Nacimientos"] == df["Nacimientos"].max()) | (df["Defunciones"] == df["Defunciones"].max())
+    return [df.loc[filtro1], df.loc[filtro2]]
 
-def anio_mayor(df, columna):
-    fila = df.loc[df[columna].idxmax()]
-    return (int(fila["Año"]), int(fila[columna]))
-
-
-def mi_pregunta(df):
-    """
-    ¿En cuántos años hubo más nacimientos que defunciones?
-    """
-    cantidad = (df["Nacimientos"] > df["Defunciones"]).sum()
-    return int(cantidad)
+def mayor_diferencia(df):
+    mayor = df["Saldo"].max()
+    resultado = df.loc[df["Saldo"] == mayor]
+    return resultado
 
 if __name__ == "__main__":
      from datos import preparar_datos

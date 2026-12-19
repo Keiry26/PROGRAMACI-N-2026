@@ -1,25 +1,3 @@
-"""# Importamos las bibliotecas
-import pandas as pd
-from pathlib import Path
-
-# Indicamos la ubicación del archivo CSV
-RUTA = Path(__file__).parent / "objetivos_semanales.csv"
-
-# Leemos el archivo
-datos = pd.read_csv(RUTA, sep=";") 
-
-# Mostramos los primeros registros
-print("OBJETIVOS DE INVENTARIO")
-print(datos.head())
-
-# Mostramos información general
-print("\nInformación del archivo:")
-print(datos.info()) 
-
-print("\nObjetivos para sábado en época lluviosa:")
-
-print(datos[["Producto", "Unidad", "lluviosa_sabado"]])"""
-
 import pandas as pd
 from pathlib import Path
 
