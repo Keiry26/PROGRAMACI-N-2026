@@ -40,3 +40,131 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+from datos import preparar_datos
+
+
+def resumen(datos):
+     if datos is None or datos.empty:
+          return {
+               "registros": 0,
+               "plantas": 0,
+               "total_gwh": 0.0,
+               "porcentaje_hidrica": 0.0
+          }
+
+     total = datos["Energia_Total"].sum()
+
+     hidrica = datos.loc[
+          datos["Fuente"] == "Hídrica", "Energia_Total"
+     ].sum()
+
+     if total > 0:
+          porcentaje = (hidrica * 100) / total
+     else:
+          porcentaje = 0.0
+
+     return {
+          "registros": len(datos),
+          "plantas": datos["Planta"].nunique(),
+          "total_gwh": float(round(total / 1000000, 1)),
+          "porcentaje_hidrica": float(round(porcentaje, 1))
+     }
+
+
+def planta_record(datos, anio):
+     filtro = datos[datos["Año"] == anio]
+
+     if filtro.empty:
+          return None
+
+     totales = filtro.groupby("Planta")["Energia_Total"].sum()
+
+     planta = totales.idxmax()
+     energia = int(totales.max())
+
+     return planta, energia
+
+
+def comparar_planta(datos, anio, nuestra_planta):
+     record = planta_record(datos, anio)
+
+     if record is None:
+          return None
+
+     planta, energia_record = record
+
+     filtro = datos[
+          (datos["Planta"] == nuestra_planta) &
+          (datos["Año"] == anio)
+     ]
+
+     if filtro.empty:
+          return None
+
+     energia_nuestra = int(filtro["Energia_Total"].sum())
+
+     if planta == nuestra_planta:
+          es_record = "Sí"
+          faltante = "ninguno"
+     else:
+          es_record = "No"
+          faltante = round(
+               (energia_record - energia_nuestra) / 1000000, 1
+          )
+
+     return planta, energia_record, es_record, faltante
+
+
+if __name__ == "__main__":
+     datos = preparar_datos()
+
+     if datos is not None:
+
+          anio = 2021
+          nuestra_planta = "Arenal"
+
+          datos_planta = datos[
+               (datos["Planta"] == nuestra_planta) &
+               (datos["Año"] == anio)
+          ]
+
+          print("RESUMEN DE NUESTRA PLANTA")
+          print(resumen(datos_planta))
+          print("Cantidad de meses:", len(datos_planta))
+
+          print("\nPLANTA RÉCORD DEL AÑO")
+          record = planta_record(datos, anio)
+
+          if record is not None:
+               print("a) Planta récord:", record[0])
+               print("b) Energía producida:", record[1], "kWh")
+
+               comparacion = comparar_planta(
+                    datos, anio, nuestra_planta
+               )
+
+               if comparacion is not None:
+                    print("\nCOMPARACIÓN CON NUESTRA PLANTA")
+                    print("a) ¿Es la récord?:", comparacion[2])
+
+                    if comparacion[3] == "ninguno":
+                         print("b) Energía que le falta: ninguno")
+                    else:
+                         print("b) GWh que le faltan:", comparacion[3])
+               else:
+                    print("No hay datos de nuestra planta en ese año.")
+          else:
+               print("No hay datos para ese año.")
+          datos_anio= datos[datos["Año"] == 2021]
+          totales = datos_anio.groupby("Planta")["Energia_Total"].sum()
+
+totales = totales.sort_values(ascending=False)
+
+puesto = list(totales.index).index("Arenal") + 1
+
+cantidad_plantas = len(totales)
+
+print("Puesto de Arenal:", puesto)
+print("Cantidad de plantas:", cantidad_plantas)
+print("Puesto final:", puesto, "de", cantidad_plantas)
+

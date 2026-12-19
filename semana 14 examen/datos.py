@@ -37,3 +37,48 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+from pathlib import Path
+import pandas as pd
+
+RUTA = Path(__file__).parent / "generacion_electrica_cr.csv"
+
+
+def cargar_datos(ruta):
+     try:
+          datos = pd.read_csv(ruta)
+          return datos
+     except FileNotFoundError:
+          print(f"No se encontró el archivo {ruta}")
+          return None
+
+
+def agregar_total(df):
+     if not df is None:
+          datos_nuevos = df.copy()
+          datos_nuevos["Energia_Total"] = (
+               datos_nuevos["Energia_Punta"] +
+               datos_nuevos["Energia_Valle"] +
+               datos_nuevos["Energia_Noche"]
+          )
+          return datos_nuevos
+     return None
+
+
+def preparar_datos():
+     datos = cargar_datos(RUTA)
+     datos = agregar_total(datos)
+     return datos
+
+
+if __name__ == "__main__":
+     datos = preparar_datos()
+
+     if datos is not None:
+          print(datos.head())
+
+          filtro = datos[
+               (datos["Planta"] == "Arenal") &
+               (datos["Año"] == 2021)
+          ]
+
+          print("Cantidad de meses:", len(filtro))

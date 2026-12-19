@@ -36,10 +36,31 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+def a_gwh(kwh):
+     gwh = (kwh * 1) / 1000000
+     return round(gwh, 1)
+
+resultado = a_gwh(662930330)
 
 
-
+def pedir_anio(minimo, maximo):
+     while True:
+         anio = input(f"Ingresa el año con el que quieres trabajar:")
+         if not anio.isdigit():
+             print("Error: Debes introducir un número entero.")
+             continue
+         anio = int(anio)
+         if anio < minimo or anio > maximo:
+             print(f"Error: El año debe estar entre {minimo} y {maximo}.")
+             continue
+         return anio
 
 if __name__ == "__main__":
-     pass
      #TODO Aquí va el código de pruebas de este modulo
+     print("Planta:", "Arenal")
+     print("Fuente:", "Hídrica")
+
+     anio = pedir_anio(2021, 2021)
+     print("Año ingresado:", anio)
+
+     print("Energía generada:", resultado, "GWh")

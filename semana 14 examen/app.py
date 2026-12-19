@@ -41,3 +41,91 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+
+from fundamentos import pedir_anio
+from datos import preparar_datos
+from analisis import resumen, planta_record
+from graficos import graficar_por_anio
+
+
+def mostrar_menu():
+
+     print("\n===== MENÚ PRINCIPAL =====")
+     print("1. Resumen general")
+     print("2. Planta récord de un año")
+     print("3. Gráfico por año")
+     print("0. Salir")
+
+
+def main():
+
+     datos = preparar_datos()
+
+     if datos is None:
+          print("No se pudieron cargar los datos. El programa terminó.")
+          return
+
+     while True:
+
+          mostrar_menu()
+
+          opcion = input("Seleccione una opción: ")
+
+          if opcion == "1":
+
+               resultado = resumen(datos)
+
+               print("\nRESUMEN GENERAL")
+               print("Registros:", resultado["registros"])
+               print("Plantas:", resultado["plantas"])
+               print("Total GWh:", resultado["total_gwh"])
+               print("Porcentaje hídrico:", resultado["porcentaje_hidrica"], "%")
+
+          elif opcion == "2":
+
+               minimo = int(datos["Año"].min())
+               maximo = int(datos["Año"].max())
+
+               anio = pedir_anio(minimo, maximo)
+
+               resultado = planta_record(datos, anio)
+
+               if resultado is not None:
+                    planta, energia = resultado
+
+                    print("\nPLANTA RÉCORD")
+                    print("Año:", anio)
+                    print("Planta:", planta)
+                    print("Energía producida:", round(energia / 1000000, 1), "GWh")
+               else:
+                    print("No hay datos para ese año.")
+
+          elif opcion == "3":
+
+               fuente = input(
+                    "Ingrese una fuente de energía o deje vacío para todas: "
+               )
+
+               if fuente == "":
+                    fuente = None
+
+               graficar_por_anio(
+                    datos,
+                    "grafico_anios.png",
+                    fuente
+               )
+
+               print("El gráfico se guardó en grafico_anios.png")
+
+          elif opcion == "0":
+
+               print("Gracias por utilizar el programa. ¡Hasta pronto!")
+               break
+
+          else:
+
+               print("Opción no válida. Intente nuevamente.")
+
+
+if __name__ == "__main__":
+     main()
