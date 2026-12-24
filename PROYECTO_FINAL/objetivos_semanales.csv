@@ -1,4 +1,4 @@
-﻿Categoría;Producto;Unidad;seca_lunes;seca_martes;seca_miercoles;seca_jueves;seca_viernes;seca_sabado;seca_domingo;lluviosa_lunes;lluviosa_martes;lluviosa_miercoles;lluviosa_jueves;lluviosa_viernes;lluviosa_sabado;lluviosa_domingo
+Categoría;Producto;Unidad;seca_lunes;seca_martes;seca_miercoles;seca_jueves;seca_viernes;seca_sabado;seca_domingo;lluviosa_lunes;lluviosa_martes;lluviosa_miercoles;lluviosa_jueves;lluviosa_viernes;lluviosa_sabado;lluviosa_domingo
 Conos;Cono sencillo;unidades;260;260;260;286;338;416;390;200;200;200;220;260;320;300
 Conos;Cono azucarado;unidades;195;195;195;215;254;312;293;150;150;150;165;195;240;225
 Conos;Cono king;unidades;130;130;130;143;169;208;195;100;100;100;110;130;160;150
@@ -7,7 +7,7 @@ Conos;Canastas;unidades;104;104;104;115;136;167;156;80;80;80;88;104;128;120
 Toppings;Chocolate;botellas;4;4;4;4;5;6;6;3;3;3;4;4;5;5
 Toppings;Caramelo;botellas;4;4;4;4;5;6;6;3;3;3;4;4;5;5
 Toppings;Fresa;botellas;4;4;4;4;5;6;6;3;3;3;4;4;5;5
-Toppings;Leche condensada;latas;8;8;8;8;10;12;11;6;6;6;7;8;10;9
+Toppings;Leche condensada;latas;8;8;8;8;10;12;11;6;6;6;7;8;10;
 Toppings;Maní;bolsas;5;5;5;6;7;8;8;4;4;4;5;6;7;6
 Toppings;Chispas de colores;bolsas;4;4;4;4;5;6;6;3;3;3;4;4;5;5
 Toppings;Chispas de chocolate;bolsas;4;4;4;4;5;6;6;3;3;3;4;4;5;5
