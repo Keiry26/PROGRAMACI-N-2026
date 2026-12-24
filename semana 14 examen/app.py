@@ -31,8 +31,8 @@ REQUISITO 7 · main()
      escribimos 2001, muestra la planta que más sumó ese año.
 
 ESTRUCTURA
-     Las importaciones van arriba; el código va dentro de funciones (por ejemplo mostrar_menu y main);
-     y al final, dentro de  if __name__ == "__main__":  llamamos a main().
+Las importaciones van arriba; el código va dentro de funciones (por ejemplo mostrar_menu y main);
+   y al final, dentro de  if __name__ == "__main__":  llamamos a main().
 
 Ejecutamos: python examen/app.py
 Revisamos:  python comprobar.py
@@ -50,28 +50,28 @@ from graficos import graficar_por_anio
 
 def mostrar_menu():
 
-     print("\n===== MENÚ PRINCIPAL =====")
-     print("1. Resumen general")
-     print("2. Planta récord de un año")
-     print("3. Gráfico por año")
-     print("0. Salir")
+   print("\n===== MENÚ PRINCIPAL =====")
+   print("1. Resumen general")
+   print("2. Planta récord de un año")
+   print("3. Gráfico por año")
+   print("0. Salir")
 
 
 def main():
 
-     datos = preparar_datos()
+   datos = preparar_datos()
 
-     if datos is None:
-          print("No se pudieron cargar los datos. El programa terminó.")
-          return
+   if datos is None:
+         print("No se pudieron cargar los datos. El programa terminó.")
+         return
 
-     while True:
+   while True:
 
-          mostrar_menu()
+      mostrar_menu()
 
-          opcion = input("Seleccione una opción: ")
+      opcion = input("Seleccione una opción: ")
 
-          if opcion == "1":
+      if opcion == "1":
 
                resultado = resumen(datos)
 
@@ -80,9 +80,7 @@ def main():
                print("Plantas:", resultado["plantas"])
                print("Total GWh:", resultado["total_gwh"])
                print("Porcentaje hídrico:", resultado["porcentaje_hidrica"], "%")
-
-          elif opcion == "2":
-
+      elif opcion == "2": 
                minimo = int(datos["Año"].min())
                maximo = int(datos["Año"].max())
 
@@ -91,41 +89,45 @@ def main():
                resultado = planta_record(datos, anio)
 
                if resultado is not None:
-                    planta, energia = resultado
+                  planta, energia = resultado
 
-                    print("\nPLANTA RÉCORD")
-                    print("Año:", anio)
-                    print("Planta:", planta)
-                    print("Energía producida:", round(energia / 1000000, 1), "GWh")
+                  print("\nPLANTA RÉCORD")
+                  print("Año:", anio)
+                  print("Planta:", planta)
+                  print("Energía producida:", round(energia / 1000000, 1), "GWh")
                else:
-                    print("No hay datos para ese año.")
+                  print("No hay datos para ese año.")
 
-          elif opcion == "3":
+      elif opcion == "3":
 
-               fuente = input(
-                    "Ingrese una fuente de energía o deje vacío para todas: "
-               )
+               import matplotlib.pyplot as plt
+
+               fuente = input("Ingrese una fuente de energía o deje vacío para todas: ")
 
                if fuente == "":
-                    fuente = None
+                  fuente = None
 
-               graficar_por_anio(
-                    datos,
-                    "grafico_anios.png",
-                    fuente
+               ejes = graficar_por_anio(
+                  datos,
+                  "grafico_anios.png",
+                  fuente
                )
 
-               print("El gráfico se guardó en grafico_anios.png")
+               if ejes is not None:
+                  plt.show()
+                  print("El gráfico se guardó en grafico_anios.png")
+               else:
+                  print("No hay datos para mostrar el gráfico.")
 
-          elif opcion == "0":
+      elif opcion == "0":
 
                print("Gracias por utilizar el programa. ¡Hasta pronto!")
                break
 
-          else:
+      else:
 
                print("Opción no válida. Intente nuevamente.")
 
 
 if __name__ == "__main__":
-     main()
+   main()

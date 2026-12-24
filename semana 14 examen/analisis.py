@@ -156,15 +156,19 @@ if __name__ == "__main__":
           else:
                print("No hay datos para ese año.")
           datos_anio= datos[datos["Año"] == 2021]
+          
+          datos_anio = datos[datos["Año"] == 2021]
+
           totales = datos_anio.groupby("Planta")["Energia_Total"].sum()
 
-totales = totales.sort_values(ascending=False)
+          totales = totales.sort_values(ascending=False)
 
-puesto = list(totales.index).index("Arenal") + 1
+          print(datos_anio)
+          print(totales)
 
-cantidad_plantas = len(totales)
+          puesto = list(totales.index).index("Arenal") + 1
+          cantidad_plantas = len(totales)
 
-print("Puesto de Arenal:", puesto)
-print("Cantidad de plantas:", cantidad_plantas)
-print("Puesto final:", puesto, "de", cantidad_plantas)
-
+          print("Puesto de Arenal:", puesto)
+          print("Cantidad de plantas:", cantidad_plantas)
+          print("Puesto final:", puesto, "de", cantidad_plantas)
